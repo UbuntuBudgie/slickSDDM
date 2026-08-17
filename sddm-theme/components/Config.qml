@@ -72,7 +72,7 @@ QtObject {
     // [LoginScreen.LoginArea]
     property string loginAreaPosition: config.stringValue("LoginScreen.LoginArea/position") || "left"
     property int loginAreaMargin: config.intValue("LoginScreen.LoginArea/margin")
-    property bool loginAreaShowAllUsers: config.boolValue("LoginScreen.LoginArea/show-all-users") // NEW
+    property bool loginAreaShowAllUsers: config.boolValue("LoginScreen.LoginArea/show-all-users")
     property bool loginAreaBackdrop: config.boolValue("LoginScreen.LoginArea/backdrop")
 
     // [LoginScreen.LoginArea.Avatar]

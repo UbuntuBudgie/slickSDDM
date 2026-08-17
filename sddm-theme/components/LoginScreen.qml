@@ -63,7 +63,6 @@ Item {
         target: sddm
     }
 
-    // FIX: Critical connections memory leak prevention?
     Component.onDestruction: {
         if (typeof connections !== 'undefined') {
             connections.target = null;
@@ -114,7 +113,7 @@ Item {
                 anchors.margins: -20
                 radius: 16
                 color: "#1a1f2e"
-                opacity: 0.65
+                opacity: 0.3
                 visible: Config.loginAreaBackdrop
                 z: -1
             }

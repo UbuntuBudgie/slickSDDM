@@ -7,6 +7,17 @@ Item {
     id: lockScreen
     signal loginRequested
 
+    Rectangle {
+        id: lockTimeBackdrop
+        anchors.fill: timePositioner
+        anchors.margins: -8
+        radius: 16
+        color: "#1a1f2e"
+        opacity: 0.3
+        visible: Config.loginAreaBackdrop
+        z: -1
+    }
+
     // TODO: Support for weather info?
     ColumnLayout {
         id: timePositioner
@@ -68,6 +79,17 @@ Item {
             time.updateTime();
             date.updateDate();
         }
+    }
+
+    Rectangle {
+        id: lockAreaBackdrop
+        anchors.fill: messagePositioner
+        anchors.margins: -8
+        radius: 16
+        color: "#1a1f2e"
+        opacity: 0.3
+        visible: Config.loginAreaBackdrop
+        z: -1
     }
 
     ColumnLayout {
