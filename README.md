@@ -20,6 +20,10 @@
 - qt6-virtualkeyboard
 - qt6-multimedia
 
+# Optional
+
+- QT6 kimageformat plugin - on Debian/Ubuntu this is kimageformat6-plugins; this will allow the greeter to display JXL, JPEG2000 and other background types
+
 ## Install script
 
 1. clone the repo
