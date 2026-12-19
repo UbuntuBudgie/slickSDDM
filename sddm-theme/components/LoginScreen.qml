@@ -24,6 +24,7 @@ Item {
     }
 
     readonly property alias password: password
+    readonly property alias userSelector: userSelector
     readonly property alias loginButton: loginButton
     readonly property alias loginContainer: loginContainer
 
@@ -80,6 +81,8 @@ Item {
     function resetFocus() {
         if (!loginScreen.foundUsers) {
             userInput.input.forceActiveFocus();
+        } else if (loginScreen.state === "selectingUser") {
+            userSelector.forceActiveFocus();
         } else {
             if (loginScreen.userNeedsPassword) {
                 password.input.forceActiveFocus();

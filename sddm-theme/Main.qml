@@ -19,6 +19,10 @@ Item {
     Component.onCompleted: {
         if (keyboard)
             capsLockOn = keyboard.capsLock;
+        if (root.state === "loginState") {
+            focusRetryTimer.retryCount = 0;
+            focusRetryTimer.start();
+        }
     }
     onCapsLockOnChanged: {
         loginScreen.updateCapsLock();
@@ -271,7 +275,7 @@ Item {
                 enabled: root.state === "lockState"
                 onLoginRequested: {
                     root.state = "loginState";
-                    loginScreen.safeStateChange("normal");
+                    loginScreen.safeStateChange(Config.loginAreaShowAllUsers ? "selectingUser" : "normal");
                     focusRetryTimer.retryCount = 0;
                     focusRetryTimer.start();
                 }
@@ -290,7 +294,9 @@ Item {
                     loginScreen.resetFocus();
 
                     var focusReached = false;
-                    if (loginScreen.userNeedsPassword) {
+                    if (loginScreen.state === "selectingUser") {
+                        focusReached = loginScreen.userSelector.activeFocus;
+                    } else if (loginScreen.userNeedsPassword) {
                         focusReached = loginScreen.password.input.activeFocus;
                     } else {
                         focusReached = loginScreen.loginButton.activeFocus;
