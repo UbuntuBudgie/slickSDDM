@@ -271,7 +271,7 @@ Item {
                 enabled: root.state === "lockState"
                 onLoginRequested: {
                     root.state = "loginState";
-                    loginScreen.safeStateChange("normal");
+                    loginScreen.safeStateChange(Config.loginAreaShowAllUsers ? "selectingUser" : "normal");
                     focusRetryTimer.retryCount = 0;
                     focusRetryTimer.start();
                 }
